@@ -3,6 +3,7 @@ import groq from "../config/groq.js"
 
 const router = Router()
 
+// endpoint to chat with grok
 router.post("/", async (req, res) => {
   const { message } = req.body
 

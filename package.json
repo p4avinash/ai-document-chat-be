@@ -16,7 +16,7 @@
     "express": "^5.2.1",
     "groq-sdk": "^1.4.1",
     "multer": "^2.2.0",
-    "pdf-parse": "^2.4.5"
+    "pdf-parse-new": "^2.1.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
