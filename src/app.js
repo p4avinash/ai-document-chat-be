@@ -1,13 +1,23 @@
+import cors from "cors"
 import express from "express"
 import chatRoutes from "./routes/chat.js"
 import uploadRoutes from "./routes/upload.js"
+import uploadProgressRoutes from "./routes/uploadProgress.js"
 
 const app = express()
+
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+  }),
+)
 app.use(express.json())
 
 // routes
 app.use("/api/chat", chatRoutes)
 app.use("/api/upload", uploadRoutes)
+app.use("/api/upload-progress", uploadProgressRoutes)
 
 app.get("/", (_, res) => {
   res.json({
