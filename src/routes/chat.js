@@ -47,6 +47,14 @@ ${context}
 
     res.json({
       answer: completion.choices[0].message.content,
+
+      sources: matches.map((match, index) => ({
+        id: index + 1,
+        chunkId: match.id,
+        score: Number((match.score * 100).toFixed(2)),
+        text: match.metadata.text,
+        documentId: match.metadata.documentId,
+      })),
     })
   } catch (err) {
     console.log(err)
